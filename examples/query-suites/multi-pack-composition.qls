@@ -1,0 +1,25 @@
+# Compose queries from MULTIPLE packs into a single suite.
+#
+# This is one of the most powerful features of query suites — you can
+# pull queries from different packs and apply a uniform filter to all of them.
+- description: Combined security queries from multiple packs
+
+# Pull security queries from the standard JavaScript pack
+- queries: .
+  from: codeql/javascript-queries
+  version: ^1.0.0
+
+# Also include queries from our custom org pack
+- queries: .
+  from: my-org/security-queries
+  version: ^1.0.0
+
+# Apply a uniform filter: only high-precision security queries
+- include:
+    tags contain: security
+    precision:
+      - high
+      - very-high
+    kind:
+      - problem
+      - path-problem

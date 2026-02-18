@@ -1,0 +1,34 @@
+# CodeQL Configuration File — Enterprise with Multi-Registry
+#
+# This config pulls query packs from both a GitHub Enterprise Server
+# container registry and the public GitHub Container Registry (ghcr.io).
+
+# Multi-registry support
+registries:
+  # Internal GHES registry for private company packs
+  - url: https://containers.ghes.mycompany.com/v2/
+    packages:
+      - my-company/*
+      - my-company-security/*
+    token: ${{ secrets.GHES_TOKEN }}
+
+  # Public GitHub Container Registry for open-source packs
+  - url: https://ghcr.io/v2/
+    packages: "*/*"
+    token: ${{ secrets.GHCR_TOKEN }}
+
+# Use packs from both registries
+packs:
+  javascript-typescript:
+    - my-company/js-internal-checks@^3.0.0    # From GHES
+    - my-company-security/owasp-top10@^1.0.0  # From GHES
+    - community-org/extra-js-checks@^1.0.0    # From ghcr.io
+
+# Extend the default with security-extended
+queries:
+  - uses: security-extended
+
+# Surgical exclusions
+query-filters:
+  - exclude:
+      id: js/redundant-assignment

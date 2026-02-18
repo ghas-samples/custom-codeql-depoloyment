@@ -1,0 +1,67 @@
+# Inline Configuration — Everything defined in the workflow file
+#
+# Use this approach when you want all configuration in one place
+# without a separate config file. Great for simpler setups.
+name: "CodeQL — Inline Config"
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '30 1 * * 1'
+
+jobs:
+  analyze:
+    name: Analyze (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      packages: read
+      actions: read
+      contents: read
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: javascript-typescript
+            build-mode: none
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+          # ── Inline config block ─────────────────────────────
+          # Everything is defined right here in the workflow
+          config: |
+            # Disable the default queries so we have full control
+            disable-default-queries: true
+
+            # Use the security-extended built-in suite as our baseline
+            queries:
+              - uses: security-extended
+
+            # Add our custom org pack
+            packs:
+              - my-org/security-queries@^1.0.0
+
+            # Exclude specific noisy queries
+            query-filters:
+              - exclude:
+                  id: js/redundant-assignment
+              - exclude:
+                  id: js/useless-assignment-to-local
+              - exclude:
+                  problem.severity: recommendation
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v4
+        with:
+          category: "/language:${{ matrix.language }}"

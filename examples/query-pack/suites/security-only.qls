@@ -1,0 +1,9 @@
+# Security-only suite — runs all security queries regardless of precision
+- description: All security queries (any precision level)
+
+# Include all queries in this pack
+- queries: ../src
+
+# Keep only queries tagged with security
+- include:
+    tags contain: security

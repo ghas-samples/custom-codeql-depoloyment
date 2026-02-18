@@ -1,0 +1,10 @@
+# Suite that uses a reusable filter via `apply:`.
+#
+# This pattern keeps your filter logic DRY — change the filter
+# in one place and all suites that `apply:` it are updated.
+- description: JavaScript security queries using reusable filter
+
+- queries: .
+  from: codeql/javascript-queries
+
+- apply: reusable-filters/high-precision-security.yml

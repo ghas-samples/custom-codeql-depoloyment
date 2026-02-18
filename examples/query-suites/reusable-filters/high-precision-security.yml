@@ -1,0 +1,12 @@
+# Reusable filter: high-precision security queries.
+#
+# Apply this file in multiple suites using the `apply:` directive.
+# This is NOT a standalone suite — it only contains filter instructions.
+- include:
+    kind:
+      - problem
+      - path-problem
+    tags contain: security
+    precision:
+      - high
+      - very-high

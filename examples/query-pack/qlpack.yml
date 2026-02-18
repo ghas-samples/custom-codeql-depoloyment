@@ -1,0 +1,8 @@
+# Custom Security Queries for JavaScript
+name: my-org/security-queries
+version: 1.0.0
+description: Organization-wide custom security queries for JavaScript/TypeScript
+license: MIT
+dependencies:
+  codeql/javascript-all: ^1.0.0
+defaultSuiteFile: suites/default.qls

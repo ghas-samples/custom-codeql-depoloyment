@@ -1,0 +1,12 @@
+# Default suite — runs all high-precision security queries
+- description: Default query suite for my-org/security-queries
+
+# Include all queries in this pack
+- queries: ../src
+
+# Filter to high-precision security queries only
+- include:
+    tags contain: security
+    precision:
+      - high
+      - very-high

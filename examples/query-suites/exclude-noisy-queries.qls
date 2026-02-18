@@ -1,0 +1,19 @@
+# Exclude specific noisy queries from the default code-scanning suite.
+#
+# Use this pattern when the built-in suite is mostly right, but a few
+# queries produce too many false positives for your codebase.
+- description: Code scanning with noisy queries removed
+
+# Start with the standard code-scanning suite
+- qlpack: codeql/javascript-queries
+
+# Exclude specific queries by ID
+- exclude:
+    id:
+      - js/redundant-assignment
+      - js/useless-assignment-to-local
+      - js/trivial-conditional
+
+# Exclude all "recommendation" severity findings
+- exclude:
+    problem.severity: recommendation

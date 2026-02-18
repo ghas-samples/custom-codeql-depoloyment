@@ -1,0 +1,25 @@
+# CodeQL Configuration File — Per-Language Packs
+#
+# Used by: examples/workflows/enterprise-multi-language.yml
+# This config defines different query packs for each language,
+# useful when your org publishes language-specific query packs.
+
+# Per-language pack definitions
+packs:
+  javascript-typescript:
+    - my-org/js-security@^1.0.0
+    - my-org/js-quality@^2.0.0
+  python:
+    - my-org/python-security@^1.0.0
+    - my-org/python-quality@^2.0.0
+  java-kotlin:
+    - my-org/java-security@^1.0.0
+
+# Also include a custom query suite that applies to all languages
+queries:
+  - uses: ./.github/codeql/suites/baseline-checks.qls
+
+# Filter out low-severity findings
+query-filters:
+  - exclude:
+      problem.severity: recommendation

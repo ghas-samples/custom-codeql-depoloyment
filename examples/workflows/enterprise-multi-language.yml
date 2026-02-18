@@ -1,0 +1,66 @@
+# Multi-language with per-language packs — Enterprise pattern
+#
+# For organizations with custom query packs per language, this workflow
+# demonstrates per-language pack configuration and multi-registry support.
+name: "CodeQL — Enterprise Multi-Language"
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '30 1 * * 1'
+
+jobs:
+  analyze:
+    name: Analyze (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      packages: read
+      actions: read
+      contents: read
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: javascript-typescript
+            build-mode: none
+          - language: python
+            build-mode: none
+          - language: java-kotlin
+            build-mode: autobuild
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+          # ── Registries (for GHES + GHCR) ────────────────────
+          registries: |
+            - url: https://containers.ghes.mycompany.com/v2/
+              packages:
+                - my-company/*
+              token: ${{ secrets.GHES_TOKEN }}
+            - url: https://ghcr.io/v2/
+              packages: "*/*"
+              token: ${{ secrets.GHCR_TOKEN }}
+          # ── Config file for per-language pack definitions ────
+          config-file: ./.github/codeql/codeql-config.yml
+          # ── Additive queries on top of config ───────────────
+          queries: +security-extended
+
+      - name: Autobuild
+        if: matrix.build-mode == 'autobuild'
+        uses: github/codeql-action/autobuild@v4
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v4
+        with:
+          category: "/language:${{ matrix.language }}"

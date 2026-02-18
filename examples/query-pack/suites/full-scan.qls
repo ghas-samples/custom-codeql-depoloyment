@@ -1,0 +1,5 @@
+# Full scan suite — runs ALL queries (security + quality, all precision levels)
+- description: Full scan suite including all security and quality queries
+
+# Include all queries in this pack
+- queries: ../src

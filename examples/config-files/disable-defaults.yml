@@ -1,0 +1,23 @@
+# CodeQL Configuration File — Disable Defaults
+#
+# This config REPLACES the default queries entirely with a hand-picked
+# combination of packs and suites. Use this when you want full control.
+
+# Disable the default code-scanning queries
+disable-default-queries: true
+
+# Bring in only the packs we explicitly want
+packs:
+  - my-org/security-queries@^1.0.0
+  - my-org/compliance-queries@^1.0.0
+
+# Use a custom suite that cherry-picks specific queries
+queries:
+  - uses: ./.github/codeql/suites/critical-only.qls
+
+# Only show errors (no warnings or recommendations)
+query-filters:
+  - exclude:
+      problem.severity:
+        - warning
+        - recommendation

@@ -1,0 +1,17 @@
+# CodeQL Configuration File — Basic
+#
+# Used by: examples/workflows/advanced-config-file.yml
+# This config adds a built-in suite, a custom query suite file,
+# and applies query filters to exclude noisy results.
+
+# Use the security-extended built-in suite as the baseline
+queries:
+  - uses: security-extended
+  - uses: ./.github/codeql/suites/org-required-checks.qls
+
+# Exclude specific queries that are too noisy for this codebase
+query-filters:
+  - exclude:
+      id: js/redundant-assignment
+  - exclude:
+      id: js/useless-assignment-to-local

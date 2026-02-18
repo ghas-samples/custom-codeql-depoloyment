@@ -1,0 +1,14 @@
+# Extend the built-in security-extended suite and filter to high precision only.
+#
+# This suite starts from GitHub's security-extended suite and removes
+# any queries with low or medium precision, giving you a curated set
+# of high-confidence security findings.
+- description: Security-extended with high precision only
+
+- import: codeql-suites/javascript-security-extended.qls
+  from: codeql/javascript-queries
+
+- exclude:
+    precision:
+      - low
+      - medium
